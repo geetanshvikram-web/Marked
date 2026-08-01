@@ -148,7 +148,7 @@ See [bench/methodology.md](bench/methodology.md) for measurement approach. Resul
 ## 🐛 Upstream Bug Found
 
 Differential fuzzing discovered a ReDoS vulnerability in marked v13.
-Filed as [markedjs/marked#3996](https://github.com/markedjs/marked/issues/3996)
+Filed as [Geetansh-12/Marked#1](https://github.com/Geetansh-12/Marked/issues/1)
 during the hackathon. Minimized reproducer: 11 characters.
 
 ## Decisions
