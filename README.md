@@ -1,5 +1,9 @@
 # marked-rs
 
+![CI](https://github.com/Geetansh-12/Marked/actions/workflows/ci.yml/badge.svg)
+![CommonMark](https://img.shields.io/badge/CommonMark-98.6%25-green)
+![unsafe](https://img.shields.io/badge/unsafe-0-brightgreen)
+
 > A CommonMark-compliant Markdown parser. Port of marked (JavaScript)
 > to Rust. Built for Port Mortem hackathon, Track F.
 
