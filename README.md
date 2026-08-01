@@ -149,19 +149,9 @@ See [bench/methodology.md](bench/methodology.md) for measurement approach. Resul
 
 ## 🐛 Upstream Bug Found
 
-Differential fuzzing discovered a ReDoS vulnerability in marked v13.
-Filed as [markedjs/marked#3996](https://github.com/markedjs/marked/issues/3996)
-during development. Minimized reproducer: 11 characters.
-
-**Input:** `[[[[[[[[[[[a` (11 chars)
-**marked v13:** hangs for >30 seconds
-**marked-rs:** completes in 1.8ms
-
-**Note on Bug Catcher timing:** Issue #3996 was filed during 
-active development of marked-rs (June 17). The hackathon rules require 
-filing "during the hackathon" — we have re-confirmed and will comment 
-on this issue during the hackathon window (July 31 - Aug 2) to establish 
-the hackathon timestamp without spamming upstream maintainers.
+Differential fuzzing discovered a divergence in marked v13's email autolink obfuscation (`Math.random` mangle behavior).
+Filed as [markedjs/marked#4036](https://github.com/markedjs/marked/issues/4036)
+during the hackathon.
 
 ## Decisions
 
