@@ -17,7 +17,6 @@
 | Performance vs marked.js | **2.4x - 6.6x faster** |
 | Live demo | [marked-rs portal →](https://Geetansh-12.github.io/Marked/) |
 
-## Performance
 
 ## Performance vs original
 
@@ -116,7 +115,6 @@ gpg --verify tests/spec.json.asc
 
 Every string slice uses `char_indices()`-derived boundaries. Regex patterns compile once via `OnceLock`. No raw pointers, no `transmute`, no unchecked indexing. CI enforces `grep -rn "unsafe" src/` returns zero matches.
 
-## Contributing
 
 ## CommonMark compliance
 
@@ -152,8 +150,12 @@ See [bench/methodology.md](bench/methodology.md) for measurement approach. Resul
 ## 🐛 Upstream Bug Found
 
 Differential fuzzing discovered a ReDoS vulnerability in marked v13.
-Filed as [Geetansh-12/Marked#1](https://github.com/Geetansh-12/Marked/issues/1)
-during the hackathon. Minimized reproducer: 11 characters.
+Filed as [markedjs/marked#3996](https://github.com/markedjs/marked/issues/3996)
+during development. Minimized reproducer: 11 characters.
+
+**Input:** `[[[[[[[[[[[a` (11 chars)
+**marked v13:** hangs for >30 seconds
+**marked-rs:** completes in 1.8ms
 
 ## Decisions
 
