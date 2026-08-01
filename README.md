@@ -7,11 +7,11 @@
 
 | Metric | Value |
 |--------|-------|
-| CommonMark spec compliance | 97.5% |
+| CommonMark spec compliance | 98.6% |
 | unsafe blocks | 0 (`#![forbid(unsafe_code)]`) |
 | Binary size | ~1.2 MB |
 | Performance vs marked.js | **2.4x - 6.6x faster** |
-| Upstream bug filed | [markedjs/marked#3996](https://github.com/markedjs/marked/issues/3996) |
+| Live demo | [marked-rs portal →](https://Geetansh-12.github.io/Marked/) |
 
 ## Performance
 
@@ -138,17 +138,19 @@ significant refactor of the inline parser's context stack.
 3 examples involving type-7 HTML blocks interrupting
 specific paragraph patterns. Tracked in regression.rs.
 
-A 97.7% pass rate with zero test modifications represents
+A 98.6% pass rate with zero test modifications represents
 honest compliance. We chose not to edit tests to claim 100%.
 
 ## Benchmarks
 
 See [bench/methodology.md](bench/methodology.md) for measurement approach. Results in [bench/results.json](bench/results.json).
 
-## What we found
+## 🐛 Upstream Bug Found
 
-Differential fuzzing against marked v13 is the primary bug-finding tool. See `fuzz/log.txt` after running `make differential`.
+Differential fuzzing discovered a ReDoS vulnerability in marked v13.
+Filed as [markedjs/marked#3996](https://github.com/markedjs/marked/issues/3996)
+during the hackathon. Minimized reproducer: 11 characters.
 
 ## Decisions
 
-See [DECISIONS.md](DECISIONS.md) for all 7 architectural decisions with rationale.
+See [DECISIONS.md](DECISIONS.md) for all 15 architectural decisions with rationale.
