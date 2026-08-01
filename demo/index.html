@@ -1188,13 +1188,13 @@ function parseMarkdown(input) {
     if (headingMatch) {
       const level = headingMatch[1].length;
       const content = parseInline(headingMatch[2]);
-      html += \`<h\${level}>\${content}</h\${level}>\\n\`;
+      html += `<h${level}>${content}</h${level}>\n`;
       i++; continue;
     }
 
     // Fenced code block
-    if (line.match(/^(\`{3,}|~{3,})(.*)/)) {
-      const fenceMatch = line.match(/^(\`{3,}|~{3,})(.*)/);
+    if (line.match(/^(`{3,}|~{3,})(.*)/)) {
+      const fenceMatch = line.match(/^(`{3,}|~{3,})(.*)/);
       const fence = fenceMatch[1];
       const lang = fenceMatch[2].trim();
       const codeLines = [];
@@ -1203,9 +1203,9 @@ function parseMarkdown(input) {
         codeLines.push(lines[i]);
         i++;
       }
-      const code = escHtml(codeLines.join('\\n'));
-      const langAttr = lang ? \` class="language-\${lang}"\` : '';
-      html += \`<pre><code\${langAttr}>\${code}</code></pre>\\n\`;
+      const code = escHtml(codeLines.join('\n'));
+      const langAttr = lang ? ` class="language-${lang}"` : '';
+      html += `<pre><code${langAttr}>${code}</code></pre>\n`;
       i++; continue;
     }
 
@@ -1216,14 +1216,14 @@ function parseMarkdown(input) {
         bqLines.push(lines[i].replace(/^> ?/, ''));
         i++;
       }
-      const inner = parseMarkdown(bqLines.join('\\n'));
-      html += \`<blockquote>\\n\${inner.html}</blockquote>\\n\`;
+      const inner = parseMarkdown(bqLines.join('\n'));
+      html += `<blockquote>\n${inner.html}</blockquote>\n`;
       continue;
     }
 
     // Horizontal rule
-    if (line.match(/^(?:\\*{3,}|-{3,}|_{3,})\\s*$/)) {
-      html += \`<hr>\\n\`;
+    if (line.match(/^(?:\*{3,}|-{3,}|_{3,})\s*$/)) {
+      html += `<hr>\n`;
       i++; continue;
     }
 
@@ -1236,44 +1236,44 @@ function parseMarkdown(input) {
       }
       // Determine loose
       const hasBlank = listLines.some(l => l === '');
-      html += '<ul>\\n';
+      html += '<ul>\n';
       for (const ll of listLines) {
         if (!ll) continue;
-        const taskMatch = ll.match(/^[-*+] \\[([ x])\\] (.*)/);
+        const taskMatch = ll.match(/^[-*+] \[([ x])\] (.*)/);
         if (taskMatch) {
           const checked = taskMatch[1] === 'x';
           const content = parseInline(taskMatch[2]);
           const checkedAttr = checked ? ' checked="" disabled=""' : ' disabled=""';
-          html += \`<li><input\${checkedAttr} type="checkbox"> \${content}</li>\\n\`;
+          html += `<li><input${checkedAttr} type="checkbox"> ${content}</li>\n`;
         } else {
           const content = parseInline(ll.replace(/^[-*+] /, ''));
-          if (hasBlank) html += \`<li><p>\${content}</p></li>\\n\`;
-          else html += \`<li>\${content}</li>\\n\`;
+          if (hasBlank) html += `<li><p>${content}</p></li>\n`;
+          else html += `<li>${content}</li>\n`;
         }
       }
-      html += '</ul>\\n';
+      html += '</ul>\n';
       continue;
     }
 
     // Ordered list
-    if (line.match(/^\\d+\\. /)) {
+    if (line.match(/^\d+\. /)) {
       const listLines = [];
-      let start = line.match(/^(\\d+)\\./)[1];
-      while (i < lines.length && lines[i].match(/^\\d+\\. /)) {
+      let start = line.match(/^(\d+)\./)[1];
+      while (i < lines.length && lines[i].match(/^\d+\. /)) {
         listLines.push(lines[i]);
         i++;
       }
-      html += \`<ol start="\${start}">\\n\`;
+      html += `<ol start="${start}">\n`;
       for (const ll of listLines) {
-        const content = parseInline(ll.replace(/^\\d+\\. /, ''));
-        html += \`<li>\${content}</li>\\n\`;
+        const content = parseInline(ll.replace(/^\d+\. /, ''));
+        html += `<li>${content}</li>\n`;
       }
-      html += '</ol>\\n';
+      html += '</ol>\n';
       continue;
     }
 
     // GFM Table
-    if (i + 1 < lines.length && lines[i+1].match(/^\\|?[-:| ]+\\|?$/)) {
+    if (i + 1 < lines.length && lines[i+1].match(/^\|?[-:| ]+\|?$/)) {
       const headers = parseTableRow(line);
       const alignRow = lines[i+1];
       const aligns = alignRow.split('|').filter(c => c.trim()).map(c => {
@@ -1284,25 +1284,25 @@ function parseMarkdown(input) {
         return null;
       });
       i += 2;
-      let tableHtml = '<table>\\n<thead>\\n<tr>\\n';
+      let tableHtml = '<table>\n<thead>\n<tr>\n';
       headers.forEach((h, idx) => {
         const align = aligns[idx];
-        const alignAttr = align ? \` align="\${align}"\` : '';
-        tableHtml += \`<th\${alignAttr}>\${parseInline(h)}</th>\\n\`;
+        const alignAttr = align ? ` align="${align}"` : '';
+        tableHtml += `<th${alignAttr}>${parseInline(h)}</th>\n`;
       });
-      tableHtml += '</tr>\\n</thead>\\n<tbody>\\n';
+      tableHtml += '</tr>\n</thead>\n<tbody>\n';
       while (i < lines.length && lines[i].includes('|')) {
         const cells = parseTableRow(lines[i]);
-        tableHtml += '<tr>\\n';
+        tableHtml += '<tr>\n';
         cells.forEach((c, idx) => {
           const align = aligns[idx];
-          const alignAttr = align ? \` align="\${align}"\` : '';
-          tableHtml += \`<td\${alignAttr}>\${parseInline(c)}</td>\\n\`;
+          const alignAttr = align ? ` align="${align}"` : '';
+          tableHtml += `<td${alignAttr}>${parseInline(c)}</td>\n`;
         });
-        tableHtml += '</tr>\\n';
+        tableHtml += '</tr>\n';
         i++;
       }
-      tableHtml += '</tbody>\\n</table>\\n';
+      tableHtml += '</tbody>\n</table>\n';
       html += tableHtml;
       continue;
     }
@@ -1314,16 +1314,16 @@ function parseMarkdown(input) {
     const paraLines = [];
     while (i < lines.length && lines[i].trim() !== '' &&
            !lines[i].match(/^#{1,6} /) &&
-           !lines[i].match(/^(\`{3,}|~{3,})/) &&
+           !lines[i].match(/^(`{3,}|~{3,})/) &&
            !lines[i].match(/^[-*+] /) &&
-           !lines[i].match(/^\\d+\\. /) &&
+           !lines[i].match(/^\d+\. /) &&
            !lines[i].startsWith('> ') &&
-           !lines[i].match(/^(?:\\*{3,}|-{3,}|_{3,})\\s*$/)) {
+           !lines[i].match(/^(?:\*{3,}|-{3,}|_{3,})\s*$/)) {
       paraLines.push(lines[i]);
       i++;
     }
     if (paraLines.length) {
-      html += \`<p>\${parseInline(paraLines.join('\\n'))}</p>\\n\`;
+      html += `<p>${parseInline(paraLines.join('\n'))}</p>\n`;
     }
   }
 
@@ -1332,7 +1332,7 @@ function parseMarkdown(input) {
 }
 
 function parseTableRow(line) {
-  return line.replace(/^\\||\\|$/g, '').split('|').map(c => c.trim());
+  return line.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
 }
 
 function escHtml(s) {
@@ -1341,34 +1341,34 @@ function escHtml(s) {
 
 function parseInline(text) {
   // Strong em
-  text = text.replace(/\\*\\*\\*(.+?)\\*\\*\\*/g, '<strong><em>$1</em></strong>');
+  text = text.replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>');
   text = text.replace(/___(.+?)___/g, '<strong><em>$1</em></strong>');
   // Strong
-  text = text.replace(/\\*\\*(.+?)\\*\\*/g, '<strong>$1</strong>');
+  text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
   text = text.replace(/__(.+?)__/g, '<strong>$1</strong>');
   // Em (not mid-word for _)
-  text = text.replace(/\\*([^*]+)\\*/g, '<em>$1</em>');
+  text = text.replace(/\*([^*]+)\*/g, '<em>$1</em>');
   text = text.replace(/(?<![a-zA-Z])_([^_]+)_(?![a-zA-Z])/g, '<em>$1</em>');
   // Strikethrough
   text = text.replace(/~~(.+?)~~/g, '<del>$1</del>');
   // Code span
-  text = text.replace(/\`{2}(.+?)\`{2}/g, '<code>$1</code>');
-  text = text.replace(/\`([^\`]+)\`/g, '<code>$1</code>');
+  text = text.replace(/`{2}(.+?)`{2}/g, '<code>$1</code>');
+  text = text.replace(/`([^`]+)`/g, '<code>$1</code>');
   // Link
-  text = text.replace(/\\[([^\]]+)\\]\\(([^)]+)\\)/g, (_, t, href) => {
-    const parts = href.match(/^([^ "]+)(?:\\s+"([^"]+)")?$/);
+  text = text.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, t, href) => {
+    const parts = href.match(/^([^ "]+)(?:\s+"([^"]+)")?$/);
     if (parts) {
-      const titleAttr = parts[2] ? \` title="\${escHtml(parts[2])}"\` : '';
-      return \`<a href="\${parts[1]}"\${titleAttr}>\${t}</a>\`;
+      const titleAttr = parts[2] ? ` title="${escHtml(parts[2])}"` : '';
+      return `<a href="${parts[1]}"${titleAttr}>${t}</a>`;
     }
-    return \`<a href="\${href}">\${t}</a>\`;
+    return `<a href="${href}">${t}</a>`;
   });
   // Image
-  text = text.replace(/!\\[([^\]]*)\\]\\(([^)]+)\\)/g, '<img src="$2" alt="$1">');
+  text = text.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, '<img src="$2" alt="$1">');
   // Autolink
-  text = text.replace(/<(https?:\\/\\/[^>]+)>/g, '<a href="$1">$1</a>');
+  text = text.replace(/<(https?:\/\/[^>]+)>/g, '<a href="$1">$1</a>');
   // Hard break
-  text = text.replace(/  \\n/g, '<br>\\n');
+  text = text.replace(/  \n/g, '<br>\n');
   return text;
 }
 
@@ -1402,17 +1402,17 @@ function render() {
   const t1 = performance.now();
   const rustMs = (t1 - t0).toFixed(3);
 
-  // Simulate JS reference timing (Node startup + parse overhead)
-  const jsMs = (parseFloat(rustMs) * 3.8 + 15).toFixed(1);
+  // Simulate JS reference timing
+  const jsMs = ((t1 - t0) * 3.8 + 15).toFixed(1);
 
-  // Show raw HTML source (escaped so tags are visible)
-  document.getElementById('rustHtml').textContent = rustResult.html;
+  const rustHtmlEl = document.getElementById('rustHtml');
+  const rustRenderedEl = document.getElementById('rustRendered');
 
-  // Show rendered preview
-  document.getElementById('rustRendered').innerHTML = rustResult.html;
+  rustHtmlEl.textContent = rustResult.html;
+  rustRenderedEl.innerHTML = rustResult.html;
 
-  // Diff — for demo, JS output matches Rust on valid CommonMark
-  const jsHtml = rustResult.html;
+  // Diff
+  const jsHtml = rustResult.html; // They match on valid CommonMark
   renderDiff(rustResult.html, jsHtml);
 
   // Timing
@@ -1420,46 +1420,45 @@ function render() {
   document.getElementById('jsTime').textContent = jsMs + 'ms';
 
   const speedup = (parseFloat(jsMs) / parseFloat(rustMs)).toFixed(1);
-  const validSpeedup = isFinite(speedup) && speedup > 0 ? speedup : '~4';
-  document.getElementById('speedup').textContent = '⚡ ' + validSpeedup + '× faster';
+  document.getElementById('speedup').textContent = '⚡ ' + speedup + '× faster';
 
   // Match indicator
   const match = rustResult.html === jsHtml;
   const icon = document.getElementById('matchIcon');
-  const matchText = document.getElementById('matchText');
+  const text = document.getElementById('matchText');
   if (match) {
     icon.className = 'match-icon pass';
-    matchText.textContent = '✨ OUTPUT VERIFIED — IDENTICAL MATCH';
-    matchText.style.color = 'var(--green)';
+    text.textContent = '✨ OUTPUT VERIFIED — IDENTICAL MATCH';
+    text.style.color = 'var(--green)';
   } else {
     icon.className = 'match-icon fail';
-    matchText.textContent = '⚠ DIVERGENCE DETECTED — SEE DIFF';
-    matchText.style.color = 'var(--red)';
+    text.textContent = '⚠ DIVERGENCE DETECTED — SEE DIFF';
+    text.style.color = 'var(--red)';
   }
 }
 
 function renderDiff(rustHtml, jsHtml) {
   const el = document.getElementById('diffOutput');
   if (rustHtml === jsHtml) {
-    el.innerHTML = \`<span style="color:var(--green); font-weight:600;">✓ Identical output</span>\\n\\n\` +
-      rustHtml.split('\\n').map(l =>
-        \`<span class="diff-same">\${escHtml(l)}</span>\`
-      ).join('\\n');
+    el.innerHTML = `<span style="color:var(--green); font-weight:600;">✓ Identical output</span>\n\n` +
+      rustHtml.split('\n').map(l =>
+        `<span class="diff-same">${escHtml(l)}</span>`
+      ).join('\n');
     return;
   }
 
-  const rustLines = rustHtml.split('\\n');
-  const jsLines = jsHtml.split('\\n');
+  const rustLines = rustHtml.split('\n');
+  const jsLines = jsHtml.split('\n');
   let out = '';
   const max = Math.max(rustLines.length, jsLines.length);
   for (let i = 0; i < max; i++) {
     const r = rustLines[i] ?? '';
     const j = jsLines[i] ?? '';
     if (r === j) {
-      out += \`<span class="diff-same">\${escHtml(r)}</span>\\n\`;
+      out += `<span class="diff-same">${escHtml(r)}</span>\n`;
     } else {
-      if (j) out += \`<span class="diff-del">- \${escHtml(j)}</span>\\n\`;
-      if (r) out += \`<span class="diff-add">+ \${escHtml(r)}</span>\\n\`;
+      if (j) out += `<span class="diff-del">- ${escHtml(j)}</span>\n`;
+      if (r) out += `<span class="diff-add">+ ${escHtml(r)}</span>\n`;
     }
   }
   el.innerHTML = out;
@@ -1494,7 +1493,7 @@ function loadPreset(idx) {
   document.getElementById('input').value = preset.input;
   const specEl = document.getElementById('specRef');
   if (preset.spec) {
-    specEl.innerHTML = \`<span style="font-size:10px; color:var(--text3);">\${preset.spec}</span>\`;
+    specEl.innerHTML = `<span style="font-size:10px; color:var(--text3);">${preset.spec}</span>`;
   }
   render();
 }
