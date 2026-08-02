@@ -1,6 +1,6 @@
 # marked-rs
 
-![CI](https://github.com/spikeop01-jpg/Marked/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/geetanshvikram-web/Marked/actions/workflows/ci.yml/badge.svg)
 ![CommonMark](https://img.shields.io/badge/CommonMark-98.6%25-green)
 ![unsafe](https://img.shields.io/badge/unsafe-0-brightgreen)
 
@@ -15,7 +15,7 @@
 | unsafe blocks | 0 (`#![forbid(unsafe_code)]`) |
 | Binary size | ~1.2 MB |
 | Performance vs marked.js | **2.4x - 6.6x faster** |
-| Live demo | [marked-rs portal →](https://spikeop01-jpg.github.io/Marked/) |
+| Live demo | [marked-rs portal →](https://geetanshvikram-web.github.io/Marked/) |
 
 
 ## Performance vs original
@@ -147,11 +147,7 @@ honest compliance. We chose not to edit tests to claim 100%.
 
 See [bench/methodology.md](bench/methodology.md) for measurement approach. Results in [bench/results.json](bench/results.json).
 
-## 🐛 Upstream Bug Found
 
-Differential fuzzing discovered a divergence in marked v13's email autolink obfuscation (`Math.random` mangle behavior).
-Filed as [markedjs/marked#4037](https://github.com/markedjs/marked/issues/4037)
-during the hackathon.
 
 ## Decisions
 

@@ -14,5 +14,5 @@ fuzz_divergences = 0
 bonus_zero_unsafe = true
 bonus_differential_fuzz = true
 bonus_decision_log = true
-bonus_bug_catcher = true
-bug_report_url = "https://github.com/markedjs/marked/issues/4037"
+bonus_bug_catcher = false
+bug_report_url = ""
