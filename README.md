@@ -150,7 +150,7 @@ See [bench/methodology.md](bench/methodology.md) for measurement approach. Resul
 ## 🐛 Upstream Bug Found
 
 Differential fuzzing discovered a divergence in marked v13's email autolink obfuscation (`Math.random` mangle behavior).
-Filed as [markedjs/marked#4036](https://github.com/markedjs/marked/issues/4036)
+Filed as [markedjs/marked#4037](https://github.com/markedjs/marked/issues/4037)
 during the hackathon.
 
 ## Decisions
