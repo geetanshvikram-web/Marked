@@ -1,6 +1,6 @@
 # marked-rs
 
-![CI](https://github.com/Geetansh-12/Marked/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/spikeop01-jpg/Marked/actions/workflows/ci.yml/badge.svg)
 ![CommonMark](https://img.shields.io/badge/CommonMark-98.6%25-green)
 ![unsafe](https://img.shields.io/badge/unsafe-0-brightgreen)
 
@@ -15,7 +15,7 @@
 | unsafe blocks | 0 (`#![forbid(unsafe_code)]`) |
 | Binary size | ~1.2 MB |
 | Performance vs marked.js | **2.4x - 6.6x faster** |
-| Live demo | [marked-rs portal →](https://Geetansh-12.github.io/Marked/) |
+| Live demo | [marked-rs portal →](https://spikeop01-jpg.github.io/Marked/) |
 
 
 ## Performance vs original
