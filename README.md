@@ -1,6 +1,6 @@
 # marked-rs
 
-![CI](https://github.com/geetanshvikram-web/Marked/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/geetanshvikram-web/Marked/actions/workflows/ci.yml/badge.svg)](https://github.com/geetanshvikram-web/Marked/actions/workflows/ci.yml)
 ![CommonMark](https://img.shields.io/badge/CommonMark-98.6%25-green)
 ![unsafe](https://img.shields.io/badge/unsafe-0-brightgreen)
 
@@ -55,7 +55,7 @@
 | Precedence | 1 | 1 | 100.0% |
 | Raw HTML | 18 | 20 | 90.0% |
 | Setext headings | 27 | 27 | 100.0% |
-| Soft line breaks | 1 | 2 | 50.0% |
+| Soft line breaks | 2 | 2 | 100.0% |
 | Tabs | 11 | 11 | 100.0% |
 | Textual content | 3 | 3 | 100.0% |
 | Thematic breaks | 19 | 19 | 100.0% |
@@ -120,7 +120,7 @@ Every string slice uses `char_indices()`-derived boundaries. Regex patterns comp
 
 Run `cargo test commonmark_spec_compliance -- --nocapture` for section-by-section failure breakdown. Target: >=95% pass rate on CommonMark 0.31.2 spec examples.
 
-## Known divergences (2.3%)
+## Known divergences (1.4%)
 
 The remaining 15 failing examples fall into three categories:
 
