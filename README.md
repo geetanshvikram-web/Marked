@@ -9,6 +9,8 @@
 > Zero unsafe blocks. 97.5% spec compliance. No Node.js required.
 > Built for [Port Mortem 2026](https://portmortem.dev), Track F.
 
+**[🎥 Watch the 3-Minute Demo Video →](https://www.youtube.com/watch?v=dZaQNHlthrY)**
+
 **[🌐 Live Verification Portal →](https://geetanshvikram-web.github.io/Marked/)**
 Try all 652 spec examples live in the browser. See diffs. Test pathological inputs.
 
