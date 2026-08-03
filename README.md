@@ -11,6 +11,8 @@
 
 **[🎥 Watch the 3-Minute Demo Video →](https://www.youtube.com/watch?v=dZaQNHlthrY)**
 
+**[📖 Read the 72-Hour Journey (Dev.to Blog Post) →](https://dev.to/geetansh_vikram_836d7f761/i-ported-a-javascript-markdown-parser-to-rust-in-72-hours-heres-what-actually-broke-1mod)**
+
 **[🌐 Live Verification Portal →](https://geetanshvikram-web.github.io/Marked/)**
 Try all 652 spec examples live in the browser. See diffs. Test pathological inputs.
 
