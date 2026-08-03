@@ -5,7 +5,7 @@
 //! # marked-rs
 //! 
 //! A CommonMark-compliant Markdown parser ported from JavaScript's `marked` library.
-//! 98.6% spec compliance.
+//! 97.5% spec compliance.
 //! 
 //! ## Quick start
 //! 

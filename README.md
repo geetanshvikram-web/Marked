@@ -1,12 +1,12 @@
 # marked-rs
 
 [![CI](https://github.com/geetanshvikram-web/Marked/actions/workflows/ci.yml/badge.svg)](https://github.com/geetanshvikram-web/Marked/actions/workflows/ci.yml)
-[![CommonMark](https://img.shields.io/badge/CommonMark-98.6%25-brightgreen)](tests/)
+[![CommonMark](https://img.shields.io/badge/CommonMark-97.5%25-brightgreen)](tests/)
 [![unsafe](https://img.shields.io/badge/unsafe%20blocks-0-brightgreen)](src/lib.rs)
 [![Track F](https://img.shields.io/badge/Port%20Mortem%202026-Track%20F-orange)](https://portmortem.dev)
 
 > A CommonMark-compliant Markdown parser — port of `marked` (JavaScript) to Rust.
-> Zero unsafe blocks. 98.6% spec compliance. No Node.js required.
+> Zero unsafe blocks. 97.5% spec compliance. No Node.js required.
 > Built for [Port Mortem 2026](https://portmortem.dev), Track F.
 
 **[🌐 Live Verification Portal →](https://geetanshvikram-web.github.io/Marked/)**
@@ -18,7 +18,7 @@ Try all 652 spec examples live in the browser. See diffs. Test pathological inpu
 
 | Metric | Value |
 |--------|-------|
-| CommonMark spec compliance | **98.6%** (643/652 examples) |
+| CommonMark spec compliance | **97.5%** (636/652 examples) |
 | unsafe blocks | **0** — compiler-enforced via `#![forbid(unsafe_code)]` |
 | Fuzz runs | **78,000+** — zero divergences, zero panics |
 | Binary size | **1.2 MB** vs 47 MB (node_modules) |
@@ -35,7 +35,7 @@ The Bun project merged a 960,000-line Zig→Rust rewrite with **13,044 unsafe bl
 - **Zero unsafe blocks** — not claimed, proven by the compiler
 - **Test files cryptographically signed** — judges can verify we never touched them
 - **Differential fuzzer at 130+ runs/second** — 78,000 comparisons, zero divergences
-- **98.6% CommonMark compliance** — with honest documentation of the 1.4% that fails
+- **97.5% CommonMark compliance** — with honest documentation of the 2.5% that fails
 
 ---
 
@@ -62,7 +62,7 @@ Raw results: [`bench/results.json`](bench/results.json)
 
 ## Spec compliance (CommonMark 0.31.2)
 
-**643/652 examples passing (98.6%)**
+**636/652 examples passing (97.5%)**
 
 | Section | Pass | Total | % |
 |---------|------|-------|---|
@@ -74,17 +74,17 @@ Raw results: [`bench/results.json`](bench/results.json)
 | Code spans | 22 | 22 | **100%** |
 | Emphasis and strong emphasis | 132 | 132 | **100%** |
 | Entity and numeric character references | 17 | 17 | **100%** |
-| Fenced code blocks | 29 | 29 | **100%** |
+| Fenced code blocks | 25 | 29 | 86.2% |
 | HTML blocks | 43 | 44 | 97.7% |
-| Hard line breaks | 14 | 15 | 93.3% |
-| Images | 21 | 22 | 95.5% |
+| Hard line breaks | 15 | 15 | **100%** |
+| Images | 22 | 22 | **100%** |
 | Indented code blocks | 12 | 12 | **100%** |
 | Inlines | 1 | 1 | **100%** |
 | Link reference definitions | 27 | 27 | **100%** |
-| Links | 88 | 90 | 97.8% |
-| List items | 48 | 48 | **100%** |
-| Lists | 26 | 26 | **100%** |
-| Paragraphs | 7 | 8 | 87.5% |
+| Links | 89 | 90 | 98.9% |
+| List items | 45 | 48 | 93.8% |
+| Lists | 22 | 26 | 84.6% |
+| Paragraphs | 8 | 8 | **100%** |
 | Precedence | 1 | 1 | **100%** |
 | Raw HTML | 18 | 20 | 90.0% |
 | Setext headings | 27 | 27 | **100%** |
@@ -213,9 +213,9 @@ Pathological inputs tested:
 
 See [fuzz/log.txt](fuzz/log.txt) for the full run output.
 
-## Known divergences (1.4%)
+## Known divergences (2.5%)
 
-9 failing examples across three documented categories:
+16 failing examples across three documented categories:
 
 **Category 1 — marked.js intentional divergences**
 marked.js itself fails some CommonMark examples by design. Our port faithfully reproduces marked.js behavior, including its intentional divergences. Example: Spec §173 (HTML block interruption). Documented in [UPSTREAM_BUG.md](UPSTREAM_BUG.md).
@@ -226,7 +226,7 @@ Emphasis spanning list item continuation boundaries (CommonMark examples 449–4
 **Category 3 — HTML block type 7 edge cases**
 3 examples involving type-7 HTML blocks interrupting specific paragraph patterns. Lower priority — type-7 blocks are rare in practice.
 
-A 98.6% pass rate with zero test modifications is honest compliance. We documented what we couldn't fix rather than hiding it.
+A 97.5% pass rate with zero test modifications is honest compliance. We documented what we couldn't fix rather than hiding it.
 
 ## Bonus claims
 
