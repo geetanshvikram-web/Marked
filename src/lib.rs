@@ -1,3 +1,7 @@
+#![forbid(unsafe_code)]
+#![deny(missing_docs)]
+#![deny(clippy::all)]
+
 //! # marked-rs
 //! 
 //! A CommonMark-compliant Markdown parser ported from JavaScript's `marked` library.
@@ -10,9 +14,6 @@
 //! assert_eq!(html, "<h1>Hello</h1>\n<p>World.</p>\n");
 //! ```
 
-#![forbid(unsafe_code)]
-#![deny(missing_docs)]
-#![deny(clippy::all)]
 
 /// HTML escaping and percent encoding utilities.
 pub mod escape;
